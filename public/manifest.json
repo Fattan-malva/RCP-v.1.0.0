@@ -1,0 +1,17 @@
+{
+    "name": "RCP-KTV",
+    "short_name": "RCP",
+    "start_url": "/index.php",
+    "background_color": "#6777ef",
+    "description": "RCP-KTV Karaoke Room",
+    "display": "fullscreen",
+    "theme_color": "#6777ef",
+    "icons": [
+        {
+            "src": "logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
