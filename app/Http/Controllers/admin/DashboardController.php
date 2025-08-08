@@ -24,9 +24,15 @@ class DashboardController extends Controller
         $availableRoomCount = Room::whereIn('available', [1, 3, 5, 7])->count();
         $unavailableRoomCount = Room::whereIn('available', [2, 4, 6])->count();
         $now = now();
+        // $bookingList = TrxRoomBooking::where('IsCheckedIn', 0)
+        //     ->whereRaw('DATEADD(hour, 3, TimeIn) > ?', [$now])
+        //     ->count();
         $bookingList = TrxRoomBooking::where('IsCheckedIn', 0)
-            ->whereRaw('DATEADD(hour, 3, TimeIn) > ?', [$now])
+            ->whereDate('TimeIn', $now->toDateString()) // tanggal hari ini
+            ->whereRaw('DATEADD(HOUR, 3, TimeIn) > ?', [$now]) // belum lewat 3 jam
             ->count();
+
+
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
         $bookingCanceled = TrxRoomBookingLog::whereBetween('TimeIn', [$startOfWeek, $endOfWeek])->count();
@@ -41,8 +47,13 @@ class DashboardController extends Controller
             ->pluck('total', 'month')
             ->toArray();
         $now = now();
+        // $bookinglistData = TrxRoomBooking::where('IsCheckedIn', 0)
+        //     ->whereRaw('DATEADD(hour, 3, TimeIn) > ?', [$now])
+        //     ->orderBy('TimeIn', 'asc')
+        //     ->get();
         $bookinglistData = TrxRoomBooking::where('IsCheckedIn', 0)
-            ->whereRaw('DATEADD(hour, 3, TimeIn) > ?', [$now])
+            ->whereDate('TimeIn', $now->toDateString()) // tanggal hari ini
+            ->whereRaw('DATEADD(HOUR, 3, TimeIn) > ?', [$now]) // belum lewat 3 jam
             ->orderBy('TimeIn', 'asc')
             ->get();
 
