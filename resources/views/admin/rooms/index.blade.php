@@ -718,7 +718,7 @@
                                                     class="form-control" required>
                                             </div>
                                             <div class="mb-3">
-                                                <label for="taxPackage" class="form-label">Tax Package</label>
+                                                <label for="taxPackage" class="form-label">Package</label>
                                                 <input type="number" id="taxPackage" name="tax_package" class="form-control"
                                                     required>
                                             </div>
