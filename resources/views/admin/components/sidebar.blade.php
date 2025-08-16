@@ -391,6 +391,13 @@
                 <i class="fa-solid fa-clock-rotate-left"></i> <span>Transaction</span>
             </a>
         </li>
+        <!-- <li>
+            <a href="https://www.canva.com/design/DAGvfkrby-I/CIRuEmhvjDMi3wL5VofP9g/view?utm_content=DAGvfkrby-I&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h65b7ee67e0" 
+            target="_blank" 
+            class="d-flex align-items-center">
+                <i class="fa-solid fa-book"></i> <span>Manual Book</span>
+            </a>
+        </li> -->
         @php
             $role = session('user_role');
         @endphp

@@ -8,9 +8,8 @@
                 <div>
                     <h1>Booking List</h1>
                     <p>Manage Booking List, check-in/out, and guest information.</p>
-                    <p><strong>Checked-In:</strong> Guests who have booked have checked in <br>
-                        <strong>Expired (Check-In):</strong> Booking List has expired and the Guest has checked in <br>
-                        <strong>Expired (Unchecked-In):</strong> Booking List expired because 3 hours have passed and the guest did not check
+                    <p><strong>Complated Check-In:</strong> Guests who have booked have checked in <br>
+                        <strong>Expired:</strong> Booking List expired because 3 hours have passed and the guest did not check
                         in</p>
                     <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas"
                         data-bs-target="#offcanvasCreateTrxRoomDetail" aria-controls="offcanvasCreateTrxRoomDetail">
@@ -106,55 +105,55 @@
                     </thead>
                     <tbody>
                         @foreach ($bookinglist as $index => $booking)
-                            @php
-                                $isCheckedIn = $booking->IsCheckedIn == 1;
-                                $timeIn = $booking->TimeIn ? \Carbon\Carbon::parse($booking->TimeIn) : null;
+                                                    @php
+                            $isCheckedIn = $booking->IsCheckedIn == 1;
+                            $timeIn = $booking->TimeIn ? \Carbon\Carbon::parse($booking->TimeIn) : null;
 
-                                // Expired Check-in: sudah check-in dan sudah lewat 1 jam dari TimeIn
-                                $isExpiredCheckin = $isCheckedIn && $timeIn && $timeIn->copy()->addHour()->lt(now());
+                            // Expired Check-in: sudah check-in dan sudah lewat 1 jam dari TimeIn
+                            $isExpiredCheckin = $isCheckedIn && $timeIn && $timeIn->copy()->addHour()->lt(now());
 
-                                // Expired Uncheck-in: belum check-in dan sudah lewat 3 jam dari TimeIn
-                                $isExpiredUncheckin = ($booking->IsCheckedIn == 0) && $timeIn && $timeIn->copy()->addHours(3)->lt(now());
+                            // Expired Uncheck-in: belum check-in dan sudah lewat 3 jam dari TimeIn
+                            $isExpiredUncheckin = ($booking->IsCheckedIn == 0) && $timeIn && $timeIn->copy()->addHours(3)->lt(now());
 
-                                $isExpired = $isExpiredCheckin || $isExpiredUncheckin;
-                            @endphp
-                            <tr @if($isExpiredCheckin || $isExpiredUncheckin) style="background-color: #f0f0f0; color: #aaa;"
-                            @elseif($isCheckedIn) style="background-color: #e0ffe0; color: #1a7f37;" @endif>
-                                <td>{{ $index + 1 }}</td>
-                                <td>{{ \Carbon\Carbon::parse($booking->TrxDate)->format('d M Y') }}</td>
-                                <td>
-                                    {{ $booking->TimeIn ? \Carbon\Carbon::parse($booking->TimeIn)->format('d M Y H:i') : '-' }}
-                                    @if($isExpiredCheckin)
-                                        <span class="badge bg-secondary ms-2">Expired (Check-in)</span>
-                                    @elseif($isExpiredUncheckin)
-                                        <span class="badge bg-dark ms-2">Expired (Uncheck-in)</span>
-                                    @elseif($isCheckedIn)
-                                        <span class="badge bg-success ms-2">Checked In</span>
-                                    @endif
-                                </td>
-                                <td>{{ $booking->RoomId }}</td>
-                                <td>
-                                    <div>
-                                        <strong>{{ $booking->GuestName }}</strong>
-                                    </div>
-                                </td>
-                                <td>{{ $booking->ReservationWith ?? '-' }}</td>
-                                <td>{{ $booking->Notes ?? '-' }}</td>
-                                <td>{{ $booking->BookPack ?? '-' }}</td>
-                                <td>
-                                    @if(!$isExpired && !$isCheckedIn)
-                                        <button class="btn btn-primary btn-sm edit-booking-btn" data-trxid="{{ $booking->TrxId }}">
-                                            <i class="fa fa-clock"></i> Reschedule
-                                        </button>
-                                        <button class="btn btn-danger btn-sm" onclick="cancelBooking('{{ $booking->TrxId }}')">
-                                            <i class="fa fa-times"></i>
-                                            Cancel Booking
-                                        </button>
-                                    @else
-                                        <span class="text-muted">No Action</span>
-                                    @endif
-                                </td>
-                            </tr>
+                            $isExpired = $isExpiredCheckin || $isExpiredUncheckin;
+                                                    @endphp
+                                                    <tr @if($isExpiredCheckin || $isExpiredUncheckin) style="background-color: #f0f0f0; color: #aaa;"
+                                                    @elseif($isCheckedIn) style="background-color: #e0ffe0; color: #1a7f37;" @endif>
+                                                        <td>{{ $index + 1 }}</td>
+                                                        <td>{{ \Carbon\Carbon::parse($booking->TrxDate)->format('d M Y') }}</td>
+                                                        <td>
+                                                            {{ $booking->TimeIn ? \Carbon\Carbon::parse($booking->TimeIn)->format('d M Y H:i') : '-' }}
+                                                            @if($isExpiredCheckin)
+                                                                <span class="badge bg-success ms-2">Complated Check-in</span>
+                                                            @elseif($isExpiredUncheckin)
+                                                                <span class="badge bg-dark ms-2">Expired</span>
+                                                            @elseif($isCheckedIn)
+                                                                <span class="badge bg-success ms-2">Complated Check-in</span>
+                                                            @endif
+                                                        </td>
+                                                        <td>{{ $booking->RoomId }}</td>
+                                                        <td>
+                                                            <div>
+                                                                <strong>{{ $booking->GuestName }}</strong>
+                                                            </div>
+                                                        </td>
+                                                        <td>{{ $booking->ReservationWith ?? '-' }}</td>
+                                                        <td>{{ $booking->Notes ?? '-' }}</td>
+                                                        <td>{{ $booking->BookPack ?? '-' }}</td>
+                                                        <td>
+                                                            @if(!$isExpired && !$isCheckedIn)
+                                                                <button class="btn btn-primary btn-sm edit-booking-btn" data-trxid="{{ $booking->TrxId }}">
+                                                                    <i class="fa fa-clock"></i> Reschedule
+                                                                </button>
+                                                                <button class="btn btn-danger btn-sm" onclick="cancelBooking('{{ $booking->TrxId }}')">
+                                                                    <i class="fa fa-times"></i>
+                                                                    Cancel Booking
+                                                                </button>
+                                                            @else
+                                                                <span class="text-muted">No Action</span>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
                         @endforeach
                     </tbody>
                 </table>

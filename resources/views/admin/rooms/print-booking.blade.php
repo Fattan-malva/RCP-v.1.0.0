@@ -77,11 +77,11 @@
                     <td>{{ $booking->BookPack ?? '-' }}</td>
                     <td>
                         @if($isExpiredCheckin)
-                            Expired (Check-in)
+                            Complated Check-in
                         @elseif($isExpiredUncheckin)
-                            Expired (Uncheck-in)
+                            Expired
                         @elseif($isCheckedIn)
-                            Checked In
+                            Complated Check-in
                         @else
                             -
                         @endif
